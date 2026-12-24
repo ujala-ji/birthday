@@ -105,6 +105,12 @@ body::after{display:block;inset:0;transform:none;background:radial-gradient(1.5p
 @keyframes goL{0%{left:0;opacity:0}8%,88%{opacity:1}100%{left:45%;opacity:0}}
 @keyframes goR{0%{left:100%;opacity:0}8%,88%{opacity:1}100%{left:55%;opacity:0}}
 @media (prefers-reduced-motion:reduce){#walk{display:none}}
+/* steady walkers, calm mobile */
+.p,.p.r{animation:goL 10s linear infinite;left:4%}
+.p.r{animation-name:goR}
+@keyframes goL{0%,100%{left:4%;transform:scaleX(1)}49.9%{left:44%;transform:scaleX(1)}50%{left:44%;transform:scaleX(-1)}99.9%{left:4%;transform:scaleX(-1)}}
+@keyframes goR{0%,100%{left:96%;transform:scaleX(1)}49.9%{left:56%;transform:scaleX(1)}50%{left:56%;transform:scaleX(-1)}99.9%{left:96%;transform:scaleX(-1)}}
+@media (max-width:40rem){.balloon,.heart{display:none}body::after{animation:none;opacity:.7}}
 </style>
 </head>
 <body>
@@ -151,9 +157,10 @@ function count(){
 }
 count();setInterval(count,1000);
 function burst(x,y){for(let i=0;i<24;i++){const a=i/24*6.283,r=50+Math.random()*80,p=add('spark',i,`left:${x}px;top:${y}px`);p.style.setProperty('--x',Math.cos(a)*r+'px');p.style.setProperty('--y',Math.sin(a)*r+'px');setTimeout(()=>p.remove(),900)}}
-addEventListener('pointerdown',e=>burst(e.clientX,e.clientY));
-setInterval(()=>burst(Math.random()*innerWidth,Math.random()*innerHeight*.5),2500);
-setInterval(()=>{const h=document.createElement('span');h.className='heart';h.textContent=['💖','🎈','✨','🌸'][Math.random()*4|0];h.style.left=Math.random()*95+'%';document.body.append(h);setTimeout(()=>h.remove(),8000)},900);
+addEventListener('click',e=>burst(e.clientX,e.clientY));
+const calm=()=>document.hidden||innerWidth<=640;
+setInterval(()=>calm()||burst(Math.random()*innerWidth,Math.random()*innerHeight*.5),2500);
+setInterval(()=>{if(calm())return;const h=document.createElement('span');h.className='heart';h.textContent=['💖','🎈','✨','🌸'][Math.random()*4|0];h.style.left=Math.random()*95+'%';document.body.append(h);setTimeout(()=>h.remove(),8000)},900);
 const wishes=['उजाला, आपकी ज़िंदगी नाम की तरह रोशन रहे ✨','आपके सारे सपने सच हों 💫','हर दिन मुस्कान से भरा हो 😊'];let w=0;
 $('g').onclick=()=>{$('g').classList.add('open');$('gm').textContent=wishes[w++%wishes.length];party()};
 party();
@@ -165,7 +172,7 @@ if(ac.state!=='running'){
 }
 const lane=document.createElement('div');lane.id='walk';lane.setAttribute('aria-hidden','true');
 document.querySelector('.photo').after(lane);
-['#ff2b8f','#22b8ff','#8b5cff','#39c97a','#ff7a3d','#ffcc4d'].forEach((c,i)=>{const p=document.createElement('span');p.className='p'+(i%2?' r':'');p.style.setProperty('--c',c);p.innerHTML='<i class="h"></i><i class="t"></i><i class="l"></i><i class="l"></i><b>🎁</b>';lane.append(p);p.style.animationDelay=(Math.floor(i/2)*3)+'s'});
+['#ff2b8f','#22b8ff','#8b5cff','#39c97a','#ff7a3d','#ffcc4d'].forEach((c,i)=>{const p=document.createElement('span');p.className='p'+(i%2?' r':'');p.style.setProperty('--c',c);p.innerHTML='<i class="h"></i><i class="t"></i><i class="l"></i><i class="l"></i><b>🎁</b>';lane.append(p);p.style.animationDelay=-(Math.floor(i/2)*3.3)+'s'});
 </script>
 </body>
 </html>
